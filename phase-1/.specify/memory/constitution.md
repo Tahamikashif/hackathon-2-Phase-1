@@ -1,0 +1,144 @@
+<!-- SYNC IMPACT REPORT:
+Version change: 1.0.0 → 1.0.0
+Modified principles: None (new constitution)
+Added sections: Core Principles, Technology Stack, Project Structure, Code Standards, Development Workflow, Quality Gates, Non-Negotiables, Evaluation
+Removed sections: None
+Templates requiring updates: 
+- .specify/templates/plan-template.md: ✅ updated
+- .specify/templates/spec-template.md: ✅ updated
+- .specify/templates/tasks-template.md: ✅ updated
+- .specify/templates/commands/*.md: ✅ updated
+Follow-up TODOs: None
+-->
+
+# Todo Evolution System Constitution
+
+## Core Principles
+
+### Spec-Driven Development
+No code without spec first. All implementations must trace back to a formal specification document. This ensures clarity of purpose, testability, and maintainability before any code is written.
+
+### AI-First Development
+Claude Code writes all code with zero manual coding. All code generation is performed by AI tools following specifications. Manual coding is prohibited to ensure consistency and traceability.
+
+### Clean Code Standards
+PEP 8 compliance, type hints on all functions, and 80% test coverage are mandatory. Code must be clean, well-documented, and maintainable. Maximum 50 lines per function to ensure readability.
+
+### Phase Isolation
+Each development phase is self-contained in its own directory. This ensures clear separation of concerns, easier testing, and ability to iterate on phases independently without affecting others.
+
+## Technology Stack
+
+### Python 3.13+
+Python 3.13+ is the only supported language version. All code must be compatible with this version to ensure consistency and access to latest language features.
+
+### UV Package Manager
+UV package manager must be used exclusively. No pip or poetry is allowed. This ensures consistent dependency resolution and faster installation.
+
+### Claude Code + Spec-Kit Plus
+Development tools limited to Claude Code and Spec-Kit Plus. These tools provide the AI-powered development capabilities and specification management needed for the project.
+
+### Git/GitHub
+Git version control with GitHub hosting is required. Proper branching strategies and pull request workflows must be followed.
+
+## Project Structure
+
+```
+todo-evolution/
+├── CONSTITUTION.md              # This file
+├── README.md                    # Project overview
+│
+└── phase-1/                     # Phase I work (all isolated here)
+    ├── README.md                # Phase setup & usage
+    ├── CLAUDE.md                # AI instructions
+    ├── specs/                   # Specifications
+    ├── src/                     # Source code
+    │   ├── models/
+    │   ├── services/
+    │   └── cli/
+    ├── tests/                   # Test files
+    ├── docs/                    # Prompts & iterations
+    └── pyproject.toml           # UV config
+```
+
+## Code Standards
+
+### PEP 8 Compliance
+All code must be PEP 8 compliant with linter enforcement. Code style must be consistent across the project to ensure readability and maintainability.
+
+### Type Hints
+Type hints must be present on all functions. This improves code documentation and enables better IDE support and static analysis.
+
+### Function Length Limit
+Maximum 50 lines per function to ensure readability and maintainability. Functions that exceed this limit must be broken down into smaller, more focused units.
+
+### Test Coverage Requirement
+80%+ test coverage is mandatory for all code. This ensures code quality and reduces the risk of introducing bugs.
+
+### Documentation
+Docstrings must be present for all public methods to ensure proper API documentation and understanding.
+
+## Development Workflow
+
+### 1. Write Specification
+Specifications must be written in `phase-1/specs/` before any implementation begins. This ensures clear requirements and acceptance criteria.
+
+### 2. Generate Plan
+A plan must be generated with Spec-Kit Plus based on the specification. This creates a roadmap for implementation.
+
+### 3. Implement via Claude Code
+Implementation must be performed via Claude Code following the plan. Manual coding is prohibited.
+
+### 4. Document Prompts
+All prompts and iterations must be documented in `phase-1/docs/` to maintain a clear audit trail of development decisions.
+
+### 5. Review Against Specification
+All implementations must be reviewed against the original specification to ensure completeness and correctness.
+
+## Quality Gates
+
+### Linting Passes
+All code must pass linting with zero errors before it can be merged. Automated linting checks ensure code quality standards.
+
+### Tests Pass
+All tests must pass before code can be merged. This ensures functionality remains intact and prevents regressions.
+
+### Test Coverage
+Code must maintain 80%+ coverage to ensure adequate testing of functionality.
+
+### Documentation Current
+All documentation must be kept current with code changes to ensure maintainability and understanding.
+
+## Non-Negotiables
+
+### No Manual Coding
+Manual coding is strictly forbidden. All code must be generated by Claude Code following specifications.
+
+### No External Code Sources
+No code from Stack Overflow, tutorials, or other external sources is allowed. All code must be original and generated following the specification.
+
+### Phase Isolation Maintained
+Every phase must remain in its separate folder to maintain clear separation and independence.
+
+### Traceability to Specifications
+All code must trace back to specifications to ensure requirements are met and changes are justified.
+
+### Process Documentation Required
+All processes must be documented to ensure reproducibility and knowledge retention.
+
+## Evaluation Criteria
+
+### Process (40%)
+Evaluation focuses on spec quality, prompts, and iterations. Well-defined specifications and clear development iterations are critical.
+
+### Product (35%)
+Working code, tests, and quality are evaluated. The implementation must be functional, tested, and maintainable.
+
+### Documentation (25%)
+Specifications, README, and CLAUDE.md quality are assessed. Clear documentation is essential for project understanding and maintenance.
+
+## Governance
+
+This constitution supersedes all other practices and guidelines. All amendments must be properly documented with approval and migration plans. All pull requests and reviews must verify compliance with these principles. The constitution ensures consistent development practices throughout the project lifecycle.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-11 | **Last Amended**: 2026-01-11

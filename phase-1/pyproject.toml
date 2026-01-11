@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "todo-evolution-system"
+version = "0.1.0"
+description = "CLI-based todo application with 5 core features"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    {name = "Todo Evolution Team"}
+]
+dependencies = [
+    # No external dependencies for this phase - only stdlib
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+todo-app = "src.main:main"
